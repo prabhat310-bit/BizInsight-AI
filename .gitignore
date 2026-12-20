@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+
+# Credentials
+.env
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+pytest-cache-files-*/
+.coverage
+htmlcov/
+
+# IDE settings
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db

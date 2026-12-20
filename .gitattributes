@@ -1,0 +1,14 @@
+# Automatically normalize text files
+* text=auto
+
+# Maintain consistent line endings
+*.py text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# Binary files
+*.xls binary
+*.xlsx binary
+*.png binary
+*.jpg binary

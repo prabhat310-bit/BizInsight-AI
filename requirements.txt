@@ -1,0 +1,16 @@
+# BizInsight AI - Python 3.12
+
+# Application and analytics
+streamlit
+pandas
+numpy
+plotly
+openpyxl
+
+# Gemini integration and configuration
+google-genai
+python-dotenv
+pydantic
+
+# Testing
+pytest
