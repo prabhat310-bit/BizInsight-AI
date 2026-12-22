@@ -1,0 +1,165 @@
+{
+  "context_version": "1.0",
+  "status": "success",
+  "business_domain": "Retail and E-commerce",
+  "dataset": {
+    "total_records": 5,
+    "start_date": "2026-01-01",
+    "end_date": "2026-01-05",
+    "available_fields": [
+      "order_id",
+      "order_date",
+      "region",
+      "category",
+      "product",
+      "revenue",
+      "profit",
+      "quantity"
+    ],
+    "unavailable_metrics": [],
+    "currency": "unspecified"
+  },
+  "active_filters": null,
+  "kpis": {
+    "total_revenue": 107000.0,
+    "total_profit": 18000.0,
+    "profit_margin": 16.82,
+    "total_orders": 5,
+    "average_order_value": 21400.0,
+    "units_sold": 7.0,
+    "total_records": 5
+  },
+  "revenue_trend": {
+    "granularity": "Daily",
+    "total_periods": 5,
+    "included_periods": 5,
+    "truncated": false,
+    "data": [
+      {
+        "period": "2026-01-01T00:00:00.000",
+        "revenue": 50000
+      },
+      {
+        "period": "2026-01-02T00:00:00.000",
+        "revenue": 5000
+      },
+      {
+        "period": "2026-01-03T00:00:00.000",
+        "revenue": 25000
+      },
+      {
+        "period": "2026-01-04T00:00:00.000",
+        "revenue": 12000
+      },
+      {
+        "period": "2026-01-05T00:00:00.000",
+        "revenue": 15000
+      }
+    ]
+  },
+  "performance": {
+    "region": {
+      "available": true,
+      "total_groups": 4,
+      "truncated": false,
+      "top_performers": [
+        {
+          "region": "North",
+          "revenue": 65000,
+          "profit": 11000,
+          "quantity": 3
+        },
+        {
+          "region": "West",
+          "revenue": 25000,
+          "profit": 4000,
+          "quantity": 1
+        },
+        {
+          "region": "East",
+          "revenue": 12000,
+          "profit": 2000,
+          "quantity": 1
+        },
+        {
+          "region": "South",
+          "revenue": 5000,
+          "profit": 1000,
+          "quantity": 2
+        }
+      ]
+    },
+    "category": {
+      "available": true,
+      "total_groups": 2,
+      "truncated": false,
+      "top_performers": [
+        {
+          "category": "Electronics",
+          "revenue": 90000,
+          "profit": 15000,
+          "quantity": 4
+        },
+        {
+          "category": "Furniture",
+          "revenue": 17000,
+          "profit": 3000,
+          "quantity": 3
+        }
+      ]
+    },
+    "product": {
+      "available": true,
+      "total_groups": 5,
+      "truncated": false,
+      "top_performers": [
+        {
+          "product": "Laptop",
+          "revenue": 50000,
+          "profit": 8000,
+          "quantity": 1
+        },
+        {
+          "product": "Mobile",
+          "revenue": 25000,
+          "profit": 4000,
+          "quantity": 1
+        },
+        {
+          "product": "Monitor",
+          "revenue": 15000,
+          "profit": 3000,
+          "quantity": 2
+        },
+        {
+          "product": "Table",
+          "revenue": 12000,
+          "profit": 2000,
+          "quantity": 1
+        },
+        {
+          "product": "Chair",
+          "revenue": 5000,
+          "profit": 1000,
+          "quantity": 2
+        }
+      ]
+    }
+  },
+  "data_quality": {
+    "scope": "original validated dataset",
+    "validation_status": "Not provided",
+    "duplicate_records": null,
+    "warnings": [],
+    "missing_optional_fields": []
+  },
+  "analysis_limitations": [
+    "Metrics are calculated from supplied records.",
+    "Unavailable metrics must not be invented.",
+    "Currency is not specified.",
+    "Correlation does not establish causation.",
+    "Recommendations require business validation.",
+    "Performance rankings may be truncated.",
+    "Missing time periods are not assumed to be zero."
+  ]
+}

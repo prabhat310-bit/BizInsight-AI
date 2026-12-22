@@ -3,6 +3,7 @@ import streamlit as st
 from services.data_loader import load_dataset, profile_dataset
 from services.column_mapper import (REQUIRED_FIELDS, OPTIONAL_FIELDS, suggest_column_mapping, validate_mapping, apply_column_mapping)
 from services.data_validator import validate_dataset
+from services.dashboard import render_dashboard
 
 st.set_page_config(page_title='BizInsight AI', page_icon='📊', layout='wide')
 
@@ -102,15 +103,17 @@ if page == 'Data Manager':
             else:
                 st.success('Validation passed. Dataset ready for analytics.')
             if report['is_valid']:
-                st.caption('Select Dashboard in the sidebar to verify the validated dataset is retained.')
+                st.caption('Select Dashboard in the sidebar to explore your business analytics.')
 else:
-    st.title(page)
+    if page != 'Dashboard':
+        st.title(page)
     if 'validated_data' not in st.session_state:
         st.warning('Upload and validate a dataset in Data Manager first.')
     elif page == 'Dashboard':
-        st.success('Validated dataset is available.')
-        st.metric('Validated records', len(st.session_state['validated_data']))
-        st.dataframe(st.session_state['validated_data'].head(10))
-        st.info('KPI calculations and charts will be implemented on Day 3.')
+        validation_report = st.session_state.get('validation_report') or {}
+        render_dashboard(
+            st.session_state['validated_data'],
+            validation_report.get('unavailable_metrics', []),
+        )
     else:
         st.info('Validated dataset is ready. This module is planned for Day 4.')
