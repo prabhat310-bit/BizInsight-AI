@@ -431,3 +431,26 @@ Developed as an end-to-end portfolio project
 demonstrating business analysis, product management,
 analytical engineering, AI integration and
 software delivery practices.
+
+## Copyright and Usage
+
+Copyright © 2026 Prabhat Singh. All rights reserved.
+
+BizInsight AI is an independent portfolio project
+developed to demonstrate Business Analysis,
+AI Product Management, Business Analytics,
+and Project Coordination capabilities.
+
+This repository is publicly available for portfolio
+review, educational reference, and professional
+evaluation.
+
+No permission is granted to reuse, modify,
+redistribute, or commercially exploit the original
+source code or documentation without prior
+written consent from the author, except as permitted
+by applicable law or GitHub's Terms of Service.
+
+Third-party datasets and dependencies remain
+subject to their respective licenses.
+
