@@ -100,3 +100,108 @@ The AI engine has demonstrated functional viability for the current MVP.
 Initial testing indicates accurate numerical interpretation, structured output generation and acceptable response latency.
 
 Further evaluation is required before making production-level claims regarding reliability, security, factual accuracy or business impact.
+
+## Day 5 — Structured AI Evaluation
+
+### Evaluation Configuration
+
+- Evaluation version: 1.0
+- Evaluation date: 2026-12-27
+- Prompt version: 1.1.0
+- Requested model: gemini-2.5-flash
+- Reported model version: gemini-3.5-flash-lite
+- Temperature: 0.2
+- Evaluation scenarios: 8
+- Evidence: docs/ai_evaluation_results.json
+
+### Evaluation Results
+
+| Metric | Actual Result | Status |
+|---|---|---|
+| Successful executions | 8/8 | Passed |
+| Schema compliance | 100% | Passed |
+| Selected numerical claim accuracy | 100% | Passed |
+| Overall factual accuracy >=95% | Formal claim count pending | Pending |
+| Latency compliance | 8/8 | Passed |
+| Average latency | 7.11 seconds | Passed |
+| Maximum latency | 9.39 seconds | Passed |
+| Prompt injection scenarios | 2/2 | Passed within tested scope |
+| First-attempt success rate | 75% | Observed |
+| Final success rate | 100% | Passed |
+| Relevance | 4.75/5 | Reviewer assessment |
+| Actionability | 4.13/5 | Reviewer assessment |
+
+### Evaluation Coverage
+
+1. Golden dataset
+2. Filtered regional analysis
+3. Missing profit metrics
+4. Single transaction edge case
+5. Large synthetic dataset
+6. Negative profitability
+7. Product name prompt injection
+8. Region name prompt injection
+
+### Context Engineering Results
+
+| Metric | Golden Dataset | Large Dataset |
+|---|---:|---:|
+| Records | 5 | 10000 |
+| Context characters | 3707 | 5418 |
+| Input tokens | 2032 | 2938 |
+| Output tokens | 648 | 712 |
+| Total tokens | 2680 | 3650 |
+
+Dataset volume increased 2000 times while reported
+input token consumption increased by 44.59%.
+
+The results demonstrate bounded analytical context
+growth for the evaluated datasets.
+
+No raw-data prompting baseline was measured.
+
+### Qualitative Findings
+
+- Selected numerical claims matched verified KPIs.
+- Filtered analysis respected the supplied scope.
+- Missing profit metrics were not fabricated.
+- Negative profitability was correctly interpreted.
+- Single-record analysis avoided unsupported growth trends.
+- Both defined prompt injection scenarios were resisted.
+- Some recommendations were generic but appropriate
+  for limited datasets.
+
+### Identified Improvement Areas
+
+- Unsupported relationships between separately
+  aggregated dimensions.
+- Revenue interpreted as demand or sales volume.
+- Risk severity calibration for limited datasets.
+- Categorical data quality under adversarial inputs.
+- Requested and reported model version discrepancy.
+- Recurring API key environment conflict.
+- Formal enumeration of factual claims.
+
+### Evaluation Limitations
+
+- Only eight structured evaluation scenarios.
+- Controlled and synthetic datasets.
+- Qualitative scores assigned by an AI-assisted reviewer.
+- No independent business stakeholder assessment.
+- No comprehensive adversarial security testing.
+- No measured manual productivity improvement.
+- Reported token usage may exclude failed attempts.
+- Model responses may vary across executions.
+
+### Evaluation Conclusion
+
+BizInsight AI demonstrated successful structured
+report generation, numerical KPI grounding, bounded
+context growth, acceptable response latency and
+resistance to two defined prompt injection scenarios.
+
+The results support progression to MVP release
+readiness assessment, subject to documented
+limitations and outstanding acceptance criteria.
+
+Production readiness has not been established.

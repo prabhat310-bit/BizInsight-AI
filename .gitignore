@@ -24,3 +24,6 @@ htmlcov/
 # System files
 .DS_Store
 Thumbs.db
+
+# Generated performance benchmark datasets
+data/benchmark/

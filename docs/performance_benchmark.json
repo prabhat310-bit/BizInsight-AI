@@ -1,0 +1,309 @@
+{
+  "generated_at": "2026-12-27T15:32:40.787693+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "pandas": "2.3.3",
+    "numpy": "2.4.3"
+  },
+  "repeat_count": 3,
+  "target_records": 10000,
+  "target_seconds": 5.0,
+  "benchmark_results": [
+    {
+      "dataset": "benchmark_1000.csv",
+      "records": 1000,
+      "columns": 9,
+      "repeat_count": 3,
+      "median_times": {
+        "ingestion_seconds": 0.031739,
+        "mapping_seconds": 0.002507,
+        "validation_seconds": 0.028362,
+        "analytics_seconds": 0.026341,
+        "context_seconds": 0.026255,
+        "total_seconds": 0.119468
+      },
+      "min_total_seconds": 0.094768,
+      "max_total_seconds": 0.127421,
+      "records_per_second": 8370.44,
+      "slowest_stage": "ingestion_seconds",
+      "context_characters": 5347,
+      "trend_granularity": "Monthly",
+      "trend_periods": 12,
+      "validation_status": "Passed",
+      "all_kpis_correct": true,
+      "performance_target": "Exploratory",
+      "individual_runs": [
+        {
+          "records": 1000,
+          "columns": 9,
+          "ingestion_seconds": 0.05755869951099157,
+          "mapping_seconds": 0.005094200372695923,
+          "validation_seconds": 0.028362399898469448,
+          "analytics_seconds": 0.025101199746131897,
+          "context_seconds": 0.011296099983155727,
+          "total_seconds": 0.1274210000410676,
+          "context_characters": 5347,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        },
+        {
+          "records": 1000,
+          "columns": 9,
+          "ingestion_seconds": 0.01222890056669712,
+          "mapping_seconds": 0.0013234997168183327,
+          "validation_seconds": 0.023645900189876556,
+          "analytics_seconds": 0.026340999640524387,
+          "context_seconds": 0.031223000027239323,
+          "total_seconds": 0.09476840030401945,
+          "context_characters": 5347,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        },
+        {
+          "records": 1000,
+          "columns": 9,
+          "ingestion_seconds": 0.03173909988254309,
+          "mapping_seconds": 0.002506599761545658,
+          "validation_seconds": 0.03243490029126406,
+          "analytics_seconds": 0.026529000140726566,
+          "context_seconds": 0.02625450026243925,
+          "total_seconds": 0.11946830060333014,
+          "context_characters": 5347,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        }
+      ]
+    },
+    {
+      "dataset": "benchmark_10000.csv",
+      "records": 10000,
+      "columns": 9,
+      "repeat_count": 3,
+      "median_times": {
+        "ingestion_seconds": 0.128266,
+        "mapping_seconds": 0.005254,
+        "validation_seconds": 0.048117,
+        "analytics_seconds": 0.025758,
+        "context_seconds": 0.024688,
+        "total_seconds": 0.234187
+      },
+      "min_total_seconds": 0.151012,
+      "max_total_seconds": 0.245842,
+      "records_per_second": 42700.92,
+      "slowest_stage": "ingestion_seconds",
+      "context_characters": 5418,
+      "trend_granularity": "Monthly",
+      "trend_periods": 12,
+      "validation_status": "Passed",
+      "all_kpis_correct": true,
+      "performance_target": "Passed",
+      "individual_runs": [
+        {
+          "records": 10000,
+          "columns": 9,
+          "ingestion_seconds": 0.134697699919343,
+          "mapping_seconds": 0.005253800190985203,
+          "validation_seconds": 0.04811730049550533,
+          "analytics_seconds": 0.02655899990350008,
+          "context_seconds": 0.03121129982173443,
+          "total_seconds": 0.24584229942411184,
+          "context_characters": 5418,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        },
+        {
+          "records": 10000,
+          "columns": 9,
+          "ingestion_seconds": 0.12826639972627163,
+          "mapping_seconds": 0.005258099175989628,
+          "validation_seconds": 0.05021180026233196,
+          "analytics_seconds": 0.025757799856364727,
+          "context_seconds": 0.024688199162483215,
+          "total_seconds": 0.23418650031089783,
+          "context_characters": 5418,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        },
+        {
+          "records": 10000,
+          "columns": 9,
+          "ingestion_seconds": 0.0802352000027895,
+          "mapping_seconds": 0.0028999997302889824,
+          "validation_seconds": 0.0313767995685339,
+          "analytics_seconds": 0.018170000053942204,
+          "context_seconds": 0.01832840032875538,
+          "total_seconds": 0.15101249981671572,
+          "context_characters": 5418,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        }
+      ]
+    },
+    {
+      "dataset": "benchmark_50000.csv",
+      "records": 50000,
+      "columns": 9,
+      "repeat_count": 3,
+      "median_times": {
+        "ingestion_seconds": 0.424635,
+        "mapping_seconds": 0.012614,
+        "validation_seconds": 0.148369,
+        "analytics_seconds": 0.061016,
+        "context_seconds": 0.064928,
+        "total_seconds": 0.716807
+      },
+      "min_total_seconds": 0.693827,
+      "max_total_seconds": 0.717512,
+      "records_per_second": 69753.78,
+      "slowest_stage": "ingestion_seconds",
+      "context_characters": 5474,
+      "trend_granularity": "Monthly",
+      "trend_periods": 12,
+      "validation_status": "Passed",
+      "all_kpis_correct": true,
+      "performance_target": "Exploratory",
+      "individual_runs": [
+        {
+          "records": 50000,
+          "columns": 9,
+          "ingestion_seconds": 0.39661379996687174,
+          "mapping_seconds": 0.01261419989168644,
+          "validation_seconds": 0.1483685001730919,
+          "analytics_seconds": 0.060341899283230305,
+          "context_seconds": 0.07588609959930182,
+          "total_seconds": 0.6938271000981331,
+          "context_characters": 5474,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        },
+        {
+          "records": 50000,
+          "columns": 9,
+          "ingestion_seconds": 0.424635199829936,
+          "mapping_seconds": 0.014226800762116909,
+          "validation_seconds": 0.14979279972612858,
+          "analytics_seconds": 0.06392719969153404,
+          "context_seconds": 0.0649276003241539,
+          "total_seconds": 0.7175121000036597,
+          "context_characters": 5474,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        },
+        {
+          "records": 50000,
+          "columns": 9,
+          "ingestion_seconds": 0.4372692992910743,
+          "mapping_seconds": 0.012129800394177437,
+          "validation_seconds": 0.14282900001853704,
+          "analytics_seconds": 0.06101579964160919,
+          "context_seconds": 0.06356129981577396,
+          "total_seconds": 0.7168073998764157,
+          "context_characters": 5474,
+          "trend_granularity": "Monthly",
+          "trend_periods": 12,
+          "validation_status": "Passed",
+          "kpi_checks": {
+            "total_revenue": true,
+            "total_profit": true,
+            "profit_margin": true,
+            "total_orders": true,
+            "average_order_value": true,
+            "units_sold": true,
+            "total_records": true
+          },
+          "all_kpis_correct": true
+        }
+      ]
+    }
+  ]
+}

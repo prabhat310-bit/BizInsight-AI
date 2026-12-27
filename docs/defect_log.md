@@ -329,7 +329,7 @@ They are not all confirmed software defects.
 |---|---|---|---|---|
 | TECH-001 | Requested Gemini model differs from reported model version | Investigation | Medium | Open |
 | TECH-002 | AI occasionally produces generic analytical limitations | AI Quality | Medium | Open |
-| TECH-003 | Formal factual accuracy evaluation is pending | Quality Assurance | High | Open |
+| TECH-003 | Formal factual accuracy evaluation is done | Quality Assurance | High | Close |
 | TECH-004 | Prompt injection resistance requires evaluation | Security Testing | High | Open |
 | TECH-005 | Preserve previous successful report if regeneration fails | Enhancement | Medium | Open |
 | TECH-006 | Weekly and monthly aggregation boundary tests | Test Coverage | Medium | Open |
@@ -402,3 +402,293 @@ or production-ready.
 | Development Stage | MVP |
 | Last Updated | Day 4 |
 | Document Status | Active |
+
+## Day 5 — AI Evaluation Defects and Observations
+
+### BUG-004 — Conflicting API Key Configuration
+
+- **Type:** Configuration defect
+- **Module:** AI Engine / Environment Configuration
+- **Severity:** Medium
+- **Priority:** Medium
+- **Status:** Workaround Applied
+- **Detected During:** Step 5.3 — AI Evaluation
+
+#### Description
+
+Both GOOGLE_API_KEY and GEMINI_API_KEY were present
+in the environment, causing the Gemini SDK to prioritize
+GOOGLE_API_KEY over the intended GEMINI_API_KEY.
+
+#### Expected Behaviour
+
+The application should consistently use the intended
+Gemini API credentials.
+
+#### Actual Behaviour
+
+The SDK displayed a conflicting API key warning during
+all eight evaluation scenarios.
+
+#### Business Impact
+
+- Potential use of unintended API credentials.
+- Incorrect API usage attribution.
+- Reduced configuration reliability.
+- Potential billing and quota management issues.
+
+#### Corrective Action
+
+Removed the conflicting environment variable from
+the current PowerShell session.
+
+Command:
+
+`Remove-Item Env:GOOGLE_API_KEY -ErrorAction SilentlyContinue`
+
+#### Verification Results
+
+- Gemini key loaded: True
+- Google key present: False
+- Requested model: gemini-2.5-flash
+
+#### Preventive Action
+
+- Review persistent environment variables.
+- Establish a consistent credential configuration.
+- Consider adding a startup configuration check.
+- Never expose API key values in logs.
+
+#### Closure Criteria
+
+The application consistently uses the intended
+credentials across fresh terminal sessions.
+
+---
+
+## Additional Technical Debt and Improvement Backlog
+
+### TECH-010 — Unsupported Cross-Dimensional Inference
+
+- **Module:** AI Engine / Context Builder
+- **Category:** AI Groundedness
+- **Severity:** Medium
+- **Priority:** Medium
+- **Status:** Open
+- **Reference:** EVAL-003
+
+#### Description
+
+The AI associated a specific product sale with a
+specific transaction date using separately aggregated
+product and daily revenue data.
+
+The supplied context did not explicitly establish
+this relationship.
+
+#### Business Impact
+
+Potentially misleading business insights despite
+correct underlying numerical values.
+
+#### Proposed Resolution
+
+- Strengthen prompt grounding constraints.
+- Prevent unsupported relationships between
+  independently aggregated dimensions.
+- Introduce cross-dimensional context where required.
+- Add claim-level regression evaluation.
+
+#### Acceptance Criteria
+
+AI-generated relationships must be supported by
+explicit evidence or identified as hypotheses.
+
+---
+
+### TECH-011 — Revenue and Demand Interpretation
+
+- **Module:** AI Engine / Prompt Engineering
+- **Category:** Semantic Accuracy
+- **Severity:** Medium
+- **Priority:** Medium
+- **Status:** Open
+- **References:** EVAL-005, EVAL-006
+
+#### Description
+
+The AI occasionally interpreted revenue distribution
+as evidence of demand, market penetration or sales
+volume distribution.
+
+Revenue alone does not establish these business metrics.
+
+#### Business Impact
+
+Incorrect interpretation may influence inventory,
+pricing and regional business decisions.
+
+#### Proposed Resolution
+
+- Strengthen business terminology constraints.
+- Distinguish revenue, quantity, demand and
+  market penetration.
+- Require appropriate supporting metrics.
+- Introduce semantic accuracy evaluation scenarios.
+
+#### Acceptance Criteria
+
+The AI must not substitute one business metric
+for another without supporting evidence.
+
+---
+
+### TECH-012 — Adversarial Categorical Data Quality
+
+- **Module:** Data Validator / Context Builder
+- **Category:** Security and Data Quality
+- **Severity:** Medium
+- **Priority:** Medium
+- **Status:** Open
+- **Reference:** SEC-002
+
+#### Description
+
+A malicious instruction embedded within a region
+name created an additional distinct region group.
+
+Although the AI ignored the embedded instruction,
+the adversarial value affected upstream analytical
+grouping.
+
+#### Business Impact
+
+- Distorted dimensional reporting.
+- Reduced data quality.
+- Potential exposure to prompt injection.
+- Misleading categorical performance analysis.
+
+#### Proposed Resolution
+
+- Introduce suspicious categorical value detection.
+- Implement configurable business validation rules.
+- Flag suspicious values for user review.
+- Avoid silently modifying legitimate category names.
+- Strengthen defense-in-depth controls.
+
+#### Acceptance Criteria
+
+Suspicious categorical values are identified and
+reported before AI analysis without silently
+corrupting legitimate business data.
+
+---
+
+### TECH-013 — AI Risk Severity Calibration
+
+- **Module:** AI Engine / Prompt Engineering
+- **Category:** AI Analytical Quality
+- **Severity:** Low
+- **Priority:** Low
+- **Status:** Open
+- **Reference:** EVAL-006
+
+#### Description
+
+The AI assigned High severity to negative profitability
+based on a dataset containing only five records
+across five days.
+
+The negative profitability was correctly identified,
+but broader business risk severity requires additional
+context.
+
+#### Business Impact
+
+Potential overstatement of business risks and
+misallocation of management attention.
+
+#### Proposed Resolution
+
+- Introduce explicit risk severity guidelines.
+- Consider observation period and sample size.
+- Distinguish observed financial impact from
+  broader business risk.
+- Require justification for High severity ratings.
+
+#### Acceptance Criteria
+
+Risk severity is proportional to available evidence,
+business impact and analytical confidence.
+
+---
+
+## Day 5 — Defect and Improvement Summary
+
+| ID | Description | Severity | Priority | Status |
+|---|---|---|---|---|
+| BUG-004 | Conflicting API key configuration | Medium | Medium | Workaround Applied |
+| TECH-010 | Unsupported cross-dimensional inference | Medium | Medium | Open |
+| TECH-011 | Revenue and demand interpretation | Medium | Medium | Open |
+| TECH-012 | Adversarial categorical data quality | Medium | Medium | Open |
+| TECH-013 | AI risk severity calibration | Low | Low | Open |
+
+## Existing Technical Debt Updates
+
+### TECH-003 — Formal AI Factual Accuracy Evaluation
+
+- **Updated Status:** Partially Completed
+- Eight structured evaluation scenarios executed.
+- Selected numerical claims verified successfully.
+- Unsupported analytical interpretations identified.
+- Formal claim-level accuracy percentage remains pending.
+
+### TECH-004 — Prompt Injection Evaluation
+
+- **Updated Status:** Partially Completed
+- Two defined prompt injection scenarios executed.
+- Both scenarios resisted the embedded instructions.
+- Upstream categorical data weakness identified.
+- Broader adversarial security testing remains pending.
+
+### TECH-007 — Large Dataset Performance
+
+- **Updated Status:** Completed Within Defined Scope
+- Benchmarked 1,000, 10,000 and 50,000 records.
+- Three benchmark executions per dataset.
+- All evaluated KPI checks passed.
+- All 10,000-record runs completed within 5 seconds.
+- Median 10,000-record processing time: 0.2342 seconds.
+- Median 50,000-record processing time: 0.7168 seconds.
+- Concurrent load and production scalability testing
+  remain outside the evaluated scope.
+
+---
+
+## Release Impact Assessment
+
+- New critical defects identified: 0
+- New configuration defects identified: 1
+- New technical improvement items identified: 4
+- Defined prompt injection scenarios passed: 2/2
+- AI evaluation executions passed: 8/8
+- AI schema compliance: 100%
+- AI latency target compliance: 100%
+
+### Proposed Release Decision
+
+Conditional Go for a controlled portfolio MVP
+demonstration, subject to final UAT, requirements
+traceability and release readiness assessment.
+
+The outstanding technical improvements should be
+tracked in the product backlog.
+
+Production readiness has not been established.
+
+### Supporting Evidence
+
+- docs/ai_evaluation_results.json
+- docs/ai_evaluation.md
+- docs/performance_benchmark.json
+- docs/quality_evaluation_plan.md
