@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "BusinessInsight": {
+      "properties": {
+        "title": {
+          "description": "Concise title of the insight",
+          "title": "Title",
+          "type": "string"
+        },
+        "observation": {
+          "description": "Explanation of the finding",
+          "title": "Observation",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "Supporting business metrics",
+          "title": "Evidence",
+          "type": "string"
+        },
+        "business_impact": {
+          "description": "Potential business implications",
+          "title": "Business Impact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "observation",
+        "evidence",
+        "business_impact"
+      ],
+      "title": "BusinessInsight",
+      "type": "object"
+    },
+    "BusinessRecommendation": {
+      "properties": {
+        "title": {
+          "description": "Concise recommendation title",
+          "title": "Title",
+          "type": "string"
+        },
+        "action": {
+          "description": "Specific recommended action",
+          "title": "Action",
+          "type": "string"
+        },
+        "rationale": {
+          "description": "Evidence-based business rationale",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "expected_impact": {
+          "description": "Potential benefit, not a guarantee",
+          "title": "Expected Impact",
+          "type": "string"
+        },
+        "priority": {
+          "description": "Recommended action priority",
+          "enum": [
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "title": "Priority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "action",
+        "rationale",
+        "expected_impact",
+        "priority"
+      ],
+      "title": "BusinessRecommendation",
+      "type": "object"
+    },
+    "BusinessRisk": {
+      "properties": {
+        "title": {
+          "description": "Concise title of the risk",
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "description": "Explanation of the potential risk",
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "Supporting business metrics",
+          "title": "Evidence",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Risk severity",
+          "enum": [
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "evidence",
+        "severity"
+      ],
+      "title": "BusinessRisk",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "executive_summary": {
+      "description": "Concise business performance summary",
+      "title": "Executive Summary",
+      "type": "string"
+    },
+    "key_insights": {
+      "description": "Evidence-based business insights",
+      "items": {
+        "$ref": "#/$defs/BusinessInsight"
+      },
+      "title": "Key Insights",
+      "type": "array"
+    },
+    "risks": {
+      "description": "Potential business risks",
+      "items": {
+        "$ref": "#/$defs/BusinessRisk"
+      },
+      "title": "Risks",
+      "type": "array"
+    },
+    "recommendations": {
+      "description": "Actionable business recommendations",
+      "items": {
+        "$ref": "#/$defs/BusinessRecommendation"
+      },
+      "title": "Recommendations",
+      "type": "array"
+    },
+    "limitations": {
+      "description": "Data and analytical limitations",
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "executive_summary",
+    "key_insights",
+    "risks",
+    "recommendations",
+    "limitations"
+  ],
+  "title": "AIInsightReport",
+  "type": "object"
+}

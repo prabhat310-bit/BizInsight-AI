@@ -1,0 +1,61 @@
+{
+  "status": "success",
+  "report": {
+    "executive_summary": "Between January 1, 2026, and January 5, 2026, across 5 total records and 5 orders, the business generated a total revenue of 107,000.0, total profit of 18,000.0, and a profit margin of 16.82%. The Electronics category and North region were the primary top-performing contributors to revenue.",
+    "key_insights": [
+      {
+        "title": "Electronics Category Dominance",
+        "observation": "The Electronics category generated the majority of the total revenue and profit within the dataset period.",
+        "evidence": "Electronics generated 90,000.0 in revenue and 15,000.0 in profit out of the total 107,000.0 revenue and 18,000.0 profit.",
+        "business_impact": "The business relies heavily on the Electronics category for its current revenue generation."
+      },
+      {
+        "title": "North Region Performance Lead",
+        "observation": "The North region outperformed all other geographic regions in total revenue and profit.",
+        "evidence": "The North region recorded 65,000.0 in revenue and 11,000.0 in profit across 3 units sold.",
+        "business_impact": "Geographic performance is heavily concentrated in the North region compared to West, East, and South regions."
+      }
+    ],
+    "risks": [
+      {
+        "title": "High Concentration in Limited Observations",
+        "description": "The dataset contains only 5 total records over a 5-day observation window, presenting preliminary findings that may not reflect ongoing business performance.",
+        "evidence": "Total records equal 5, covering the period from 2026-01-01 to 2026-01-05.",
+        "severity": "Low"
+      }
+    ],
+    "recommendations": [
+      {
+        "title": "Monitor Category and Regional Concentration",
+        "action": "Review ongoing sales data across all regions and product categories as the dataset grows beyond the current 5-record sample.",
+        "rationale": "Current observations show revenue concentration in Electronics and the North region based on a very small sample size.",
+        "expected_impact": "Improves visibility into broader customer demand patterns over time, subject to human review.",
+        "priority": "Low"
+      }
+    ],
+    "limitations": [
+      "Metrics are calculated from supplied records.",
+      "Unavailable metrics must not be invented.",
+      "Currency is not specified.",
+      "Correlation does not establish causation.",
+      "Recommendations require business validation.",
+      "Performance rankings may be truncated.",
+      "Missing time periods are not assumed to be zero.",
+      "Analysis is limited to a small sample size of 5 records spanning 5 days."
+    ]
+  },
+  "metadata": {
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": "1.1.0",
+    "temperature": 0.2,
+    "latency_seconds": 5.72,
+    "input_tokens": 2016,
+    "output_tokens": 660,
+    "thinking_tokens": null,
+    "total_tokens": 2676,
+    "attempts": 1,
+    "generated_at": "2026-12-26T18:32:15.313433+00:00"
+  },
+  "error": null
+}
