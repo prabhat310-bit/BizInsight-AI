@@ -230,7 +230,7 @@ BizInsight-AI/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/BizInsight-AI.git
+git clone https://github.com/prabhat310-bit/BizInsight-AI.git
 cd BizInsight-AI
 ```
 
